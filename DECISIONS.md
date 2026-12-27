@@ -56,3 +56,11 @@ Use Vite with its React and Tailwind plugins for the frontend. Use Vite's config
 Use FastAPI, Uvicorn and pydantic-settings for the backend. Settings read `BILLWISE_` environment variables and an optional local `.env` from the backend working directory. Keep health routes separate from app initialization and return a generic response for unexpected errors. Pin Python direct dependencies and retain the npm lockfile. Database and ML dependencies remain deferred to their planned phases.
 
 The sandbox denied esbuild access during Vite dependency optimization. The live development server was verified outside the sandbox. This is an environment restriction encountered during verification. The build and type check also passed in the sandbox.
+
+
+## 014 — Bill persistence and lifecycle
+Use SQLAlchemy sessions with SQLite foreign keys enabled and Alembic migrations at startup. Keep nullable user IDs for future authentication. This local prototype has no authentication or user isolation and must not be exposed publicly.
+
+Store PKR in integer paisa. Return decimal strings in the API. Store paid or unpaid state and derive overdue from the server's local date. Summary buckets are mutually exclusive. Preserve optional readings as null when missing. Allow multiple bills in the same month for distinct records.
+
+Reminder foreign keys use ON DELETE SET NULL so deleting a bill preserves reminders. Tests use temporary databases. The API uses the requested /api/bills and /api/reminders paths while retaining the Phase 1 health path.

@@ -48,13 +48,13 @@ REWD-P is a candidate for weather and consumption experiments alongside PRECON. 
 - [x] Add typed API client, shared layout and error handling. Verify live frontend-proxy-to-API health requests.
 - [x] Establish backend tests, frontend type checking and production build checks. Document setup and verified runtime versions. Add route navigation when multiple views are introduced.
 
-## Phase 2 — data and bill management
-- [ ] Define bill fields: ID, category, provider, billing month, amount in minor units, due date, payment status and timestamps. Define reminder records and relationships.
-- [ ] Create SQLite schema initialization and a repeatable schema migration approach. Use parameterized queries, transactions and foreign keys.
-- [ ] Implement validated create, list, filter, update and delete endpoints. Define duplicate handling for a provider and billing period.
-- [ ] Build accessible bill forms and a searchable, paginated bill list with confirmation for deletion. Add loading, empty and error states.
-- [ ] Add reminder scheduling and due/overdue views. Start with in-app reminders; external notifications require a separate delivery design.
-- [ ] Test validation, persistence across restarts, duplicate handling and payment status transitions.
+## Phase 2 — data and bill management (complete)
+- [x] Define bill and reminder schemas with nullable future user IDs, integer minor units and optional meter readings. Include water among supported categories.
+- [x] Create SQLite initialization and Alembic migrations with foreign keys enabled.
+- [x] Implement validated CRUD, filtering, sorting, pagination and summary endpoints. Allow multiple records per provider and month for distinct bills.
+- [x] Build accessible bill forms, search, filters, detail views and deletion confirmation. Add loading, empty and error states.
+- [x] Add in-app reminder creation, editing, completion and deletion. Keep reminders when a linked bill is deleted.
+- [x] Test validation, persistence, relationships, summaries and derived overdue status using isolated databases. Connect overview to real records.
 
 ## Phase 3 — historical analysis and dashboard
 - [ ] Compute monthly and yearly totals, category breakdowns and period comparisons from stored bills. Distinguish missing months from zero spending.

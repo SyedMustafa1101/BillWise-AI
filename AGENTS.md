@@ -11,6 +11,7 @@ Build a university fifth-semester Software Engineering website at SSUET for mana
 - Start with a local single-user application. Authentication and multi-user isolation require an explicit scope decision before public deployment. Never expose a shared database as a multi-user service.
 
 ## Coding standards
+- Use SQLAlchemy and Alembic for schema changes. Run automated tests against isolated temporary databases only. Never seed personal development databases with test records.
 - Use descriptive names, small modules, typed public interfaces and clear error messages. Validate inputs at API boundaries and enforce database constraints.
 - Use integer minor currency units for stored amounts, ISO dates and an explicit currency setting. Do not silently mix currencies. Avoid committing secrets, local databases, generated artifacts or dependencies.
 - Test business logic, API contracts, persistence and ML behavior. Keep development commands reproducible and document them when introduced.

@@ -1,42 +1,41 @@
 # BillWise AI — progress
 
 ## Current phase
-Phase 1 foundation is complete. Phase 2 awaits approval. No database or ML implementation has started.
+Phase 2 database and bill management is complete. Phase 3 awaits approval.
 
 ## Completed
-- Phase 0 planning and ML strategy were approved. Research sources and licensing are recorded in DECISIONS.md.
-- Built the React and TypeScript shell with Tailwind styling, responsive layout and health status with retry.
-- Built the modular FastAPI health service with local CORS, environment settings and generic unexpected-error handling.
-- Configured the Vite API proxy, dependency manifests, environment examples and setup instructions.
-- Verified the live health endpoint directly and through the frontend proxy. Stopped the test servers afterward.
+- Phase 0 planning and ML strategy and Phase 1 frontend/backend foundation are complete.
+- Added SQLAlchemy SQLite persistence with Alembic initialization and migrations.
+- Implemented bill and reminder APIs, validation, derived overdue status, summary, filters, sorting and pagination.
+- Added overview, bill list, detail, add/edit forms, delete confirmation and reminder management. Settings remains a placeholder.
+- Verified the interface in a browser against an isolated database. No personal data or sample bills were inserted into the development database.
 
 ## In progress
 No implementation work is in progress.
 
 ## Pending
-- Obtain approval for Phase 2.
-- Implement SQLite persistence, bill management and in-app reminders in Phase 2. Later phases remain pending in PROJECT_PLAN.md.
-- Confirm external dataset rights before acquisition and record actual download dates when research begins.
+- Obtain approval for Phase 3 historical analysis and dashboard.
+- Complete later phases in PROJECT_PLAN.md after approval.
+- Confirm external dataset rights before acquisition and record actual download dates.
 
 ## Files created or modified
-- `frontend/` contains the Vite configuration, package manifest and lockfile, TypeScript configuration, environment example, HTML entry point and `src/` application, API client, components and styles.
-- `backend/` contains `app/` configuration, API routes and application entry point, requirements files, environment example, pytest configuration and health tests.
-- `README.md` provides setup, run and verification instructions.
-- `PROJECT_PLAN.md`, `DECISIONS.md` and `PROGRESS.md` record Phase 1 completion and decisions. Existing `AGENTS.md` and `.gitignore` remain in place.
-- Local dependencies and build outputs are ignored by Git.
+- backend/app/db/, app/services/, app/schemas.py, app/api/bills.py, app/api/reminders.py, app/main.py and app/core/config.py.
+- backend/migrations/, alembic.ini, requirements.txt, .env.example and tests/test_bills.py and tests/test_health.py.
+- frontend/src/api/bills.ts, hooks/, pages/, components/Sidebar.tsx, components/Workspace.tsx, App.tsx, main.tsx and workspace.css. Updated frontend/.env.example.
+- README.md, AGENTS.md, PROJECT_PLAN.md, DECISIONS.md and PROGRESS.md.
 
 ## Tests and checks
-- Backend pytest: 5 passed. Covers health response, allowed and disallowed CORS origins, missing routes and generic server errors.
-- Frontend TypeScript check and Vite production build passed.
-- Live requests to ports 8000 and 5173 returned the same healthy JSON. Frontend HTML and entry module returned HTTP 200. Local CORS preflight returned HTTP 200 with the expected origin.
-- Verification used Python 3.13.1 and Node.js 26.15.1 on Windows.
-- No commits or pushes were made.
+- Backend pytest: 23 passed using temporary SQLite files. Covers migrations, CRUD, validation, filtering, pagination, summary, overdue status, reminders, foreign keys and health/CORS.
+- Frontend TypeScript check and production build passed.
+- Browser verified overview with zero records, connected API status, bill form, list filters and empty reminders. Browser used an isolated verification database.
+- Live frontend requests reached the backend successfully. Test servers were stopped.
+- A Starlette test-client deprecation warning remains. No commits or pushes were made.
 
 ## Known issues
-- The installed Starlette test client emits an httpx deprecation warning. Tests pass. Review the test client dependency during a future dependency update.
-- The sandbox denied esbuild access during Vite development dependency optimization. The live dev server was verified with approved local execution outside the sandbox. Normal local setup is documented in README.md.
-- Browser rendering was not visually inspected during this phase.
-- Hosting and multi-user authentication remain outside the local prototype scope. External dataset licensing questions remain as documented in DECISIONS.md.
+- The Starlette test client warns about its httpx integration. Review during dependency maintenance.
+- Vite dependency optimization required execution outside the sandbox on this machine.
+- Settings is a placeholder. Authentication and multi-user isolation remain unimplemented.
+- Unpaid and overdue totals are disjoint. Overdue status is calculated using the server's local date.
 
 ## Exact next task
-After Phase 2 approval, define bill and reminder schemas and SQLite initialization with constraints and migrations. Then implement and test the repository and validated bill endpoints. Do not start Phase 2 before approval.
+After Phase 3 approval, define date-range aggregation contracts and calculate monthly and yearly spending from stored bills. Add tests with isolated fixtures before building charts and reports. Do not start Phase 3 before approval.
