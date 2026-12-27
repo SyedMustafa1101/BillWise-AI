@@ -49,3 +49,10 @@ Research reviewed 2026-12-27. No datasets have been downloaded. Record the actua
 | [Open-Meteo historical weather](https://open-meteo.com/en/docs/historical-weather-api), Open-Meteo and relevant upstream weather providers | [CC BY 4.0](https://open-meteo.com/en/license) data. [Free API terms](https://open-meteo.com/en/terms) limit access to non-commercial use and rate limits. | Link Open-Meteo beside displayed data, credit relevant upstream sources, link license and disclose changes. No API data downloaded. |
 
 REWD-P includes weather and may reduce the need for Open-Meteo in research. Check time and location coverage first. Both remain optional. Electricity consumption targets are kWh. Actual utility bill targets are PKR and require personal bill labels. Neither public electricity datasets nor weather can supply bill labels.
+
+## 013 — Phase 1 foundation
+Use Vite with its React and Tailwind plugins for the frontend. Use Vite's config runner to load the TypeScript configuration without bundling it. The development proxy forwards `/api` to FastAPI on loopback port 8000. Configure explicit local CORS origins for direct requests. Keep the initial shell as a single view with anchor navigation until additional pages exist.
+
+Use FastAPI, Uvicorn and pydantic-settings for the backend. Settings read `BILLWISE_` environment variables and an optional local `.env` from the backend working directory. Keep health routes separate from app initialization and return a generic response for unexpected errors. Pin Python direct dependencies and retain the npm lockfile. Database and ML dependencies remain deferred to their planned phases.
+
+The sandbox denied esbuild access during Vite dependency optimization. The live development server was verified outside the sandbox. This is an environment restriction encountered during verification. The build and type check also passed in the sandbox.

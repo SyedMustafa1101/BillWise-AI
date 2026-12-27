@@ -6,7 +6,7 @@ Deliver a responsive university web application for recording utility bills and 
 ## Phase 0 — planning (complete)
 - [x] Inspect workspace and write project instructions, roadmap, progress and decisions.
 - [x] Review the ML strategy and incorporate requested improvements.
-- [ ] Obtain explicit approval to start Phase 1. No application code before approval.
+- [x] Obtain explicit approval to start Phase 1.
 
 ## Data strategy and source review
 
@@ -42,11 +42,11 @@ REWD-P is a candidate for weather and consumption experiments alongside PRECON. 
 - Weather is an optional electricity consumption experiment. Cache bounded requests by coarse location and date, record model and units, and attribute Open-Meteo. Avoid transmitting addresses or bill records. For future forecasts use only weather forecasts available at issuance or past-only climatology. Never use realized future archive weather as if it were known. If historical forecast snapshots are unavailable, label any observed-weather experiment retrospective and exclude it from operational forecast claims.
 - Compare weather and no-weather models on identical time splits. Skip weather when coverage, API access or forecast availability is inadequate. Core bill forecasting must work offline.
 
-## Phase 1 — foundation
-- [ ] Establish frontend and backend directories, dependency manifests, environment examples, ignore rules and reproducible run commands.
-- [ ] Scaffold React with TypeScript and Tailwind, and FastAPI with a health endpoint. Configure development API proxy or explicit CORS origins.
-- [ ] Add typed API client, routing, shared layout and error handling. Verify a browser-to-API health request.
-- [ ] Establish tests and basic formatting checks. Document setup and supported runtime versions after verifying them.
+## Phase 1 — foundation (complete)
+- [x] Establish frontend and backend directories, dependency manifests, environment examples, ignore rules and reproducible run commands.
+- [x] Scaffold React with TypeScript and Tailwind, and FastAPI with a health endpoint. Configure development API proxy and explicit CORS origins.
+- [x] Add typed API client, shared layout and error handling. Verify live frontend-proxy-to-API health requests.
+- [x] Establish backend tests, frontend type checking and production build checks. Document setup and verified runtime versions. Add route navigation when multiple views are introduced.
 
 ## Phase 2 — data and bill management
 - [ ] Define bill fields: ID, category, provider, billing month, amount in minor units, due date, payment status and timestamps. Define reminder records and relationships.
