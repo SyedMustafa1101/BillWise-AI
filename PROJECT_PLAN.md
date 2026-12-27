@@ -3,9 +3,44 @@
 ## Scope and architecture
 Deliver a responsive university web application for recording utility bills and understanding future spending. Start with one local user and PKR as the proposed default currency. Confirm currency and hosting before deployment. React renders the landing page and dashboard, calling FastAPI over JSON. API routes validate requests and invoke services. Services use a SQLite repository for persistence and a separate Python ML module for training and inference. Recharts displays API aggregates and forecasts. The browser never trains models or accesses SQLite directly.
 
-## Phase 0 — planning (current)
+## Phase 0 — planning (complete)
 - [x] Inspect workspace and write project instructions, roadmap, progress and decisions.
-- [ ] Obtain approval for application implementation. No application code before approval.
+- [x] Review the ML strategy and incorporate requested improvements.
+- [ ] Obtain explicit approval to start Phase 1. No application code before approval.
+
+## Data strategy and source review
+
+Public data supports electricity consumption experiments and pipeline validation. Personal bill records support currency forecasts for electricity, gas, internet and mobile. Maintain separate datasets, targets, model artifacts and evaluation reports. Public meter readings contain no Pakistani billing amounts and cannot establish bill forecast accuracy. No public dataset is required to run the personal bill workflow.
+
+| Source | Data and proposed use | Limits and rights |
+| --- | --- | --- |
+| [PRECON, LUMS](https://lei.lums.edu.pk/publications_datasets.html) and [dataset files](https://web.lums.edu.pk/~eig/precon.html) | Minute-level household load in kW, selected appliance loads and household metadata for 42 Pakistani homes over roughly a year. Prefer for local consumption experiments, daily/monthly energy aggregation and household comparisons. | Small, Lahore-focused sample, uneven appliance coverage and possible gaps. No tariffs or bills. The [Open Data Pakistan catalogue](https://www.opendata.com.pk/dataset/precon-pakistan-residential-electricity-consumption-dataset) lists CC0; confirm terms with LUMS for the specific files before redistribution. Credit LUMS Energy Informatics Group and cite the [PRECON paper](https://doi.org/10.1145/3307772.3328317). |
+| [UCI Individual Household Electric Power Consumption](https://doi.org/10.24432/C58K54) | Minute-level active/reactive power, voltage, current and three sub-meter readings for one household in Sceaux, France, 2006–2010. Useful for time-series preprocessing and a separate long-history benchmark. | One French household, older conditions and missing readings limit transfer to Pakistan. UCI lists CC BY 4.0. Credit Hebrail and Berard, link the DOI and license, and describe transformations. |
+| [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api) | Gridded historical reanalysis for coordinates, including temperature, humidity and precipitation. Optionally join daily weather to dated electricity consumption for exploratory features. | Reanalysis estimates differ from local meter observations and are not future forecasts. Data is CC BY 4.0, with [attribution](https://open-meteo.com/en/license) and change disclosure. [Free API terms](https://open-meteo.com/en/terms) allow non-commercial educational use within limits. Commercial use or higher volume requires reviewing paid terms. No paid API is needed for the project. |
+
+### Additional Pakistan source — REWD-P
+The [LUMS Energy Institute REWD-P page](https://lei.lums.edu.pk/datasets/residential-energy-and-weather-data-pakistan.html) describes 60 homes across Lahore, Multan, Peshawar, Karachi, Islamabad and Skardu. It offers household and appliance electricity CSVs, city weather CSVs, energy and weather ZIPs and metadata XLSX. The publisher reports about one year of minute-level energy readings and 18 months of weather with up to ten variables. The page lists House1–House59 despite describing 60 homes. Verify actual files, units, timestamps, coverage and city joins before use.
+
+REWD-P is a candidate for weather and consumption experiments alongside PRECON. Its public download page does not specify a license, and [FAIR Forward](https://fair-forward.github.io/datasets/projects/ui_54-promoting_energy_conservation_and_market_analysis/) lists none. Confirm reuse and redistribution terms with LUMS before ingestion. Credit LUMS Energy Institute and the project team. No bill amounts are supplied.
+
+### Public consumption experiments
+- Obtain data from official sources when approved for implementation. Record source, version, license, retrieval date, units and transformations. Keep raw files outside Git and do not publish household metadata. Validate timestamps, cadence and missing intervals.
+- Record publisher, authors, source URL, license evidence, attribution, actual download date, version or query, checksum where available and transformations for each source. Mark dates as not downloaded until retrieval. Check overlap before combining LUMS datasets.
+- Integrate power in kW over observed intervals in hours to estimate kWh. For regular one-minute averages, sum kW / 60. Track coverage and reject or flag incomplete periods instead of filling long gaps with zeros. UCI sub-meter values are Wh per minute and require separate conversion.
+- Build daily or monthly series per household. Compare last-observed and past-only historical-average baselines with Ridge regression using lagged consumption and calendar features. Consider seasonal baselines with enough seasons. Evaluate future periods and, separately, held-out households. Keep target periods separated in temporal tests.
+- Report MAE and RMSE in kWh at the chosen horizon, counts, coverage and baseline results. PRECON has limited monthly history per home. Prefer daily experiments if monthly validation is too small. UCI is a separate benchmark and cannot validate Pakistani bills.
+
+### Personalized bill forecasts
+- Target the next billed amount in PKR for each user, utility and provider series. Use billing period and past amounts, with optional usage and tariff inputs only if actually recorded and available at the cutoff. Do not pool unrelated utilities or silently convert consumption into money.
+- Compare Ridge on lagged amounts and calendar features with two baselines. Last-bill uses the most recent comparable bill. Historical-average uses the mean of comparable bills available before each cutoff. Use rolling-origin evaluation or a final chronological holdout with identical forecast dates and horizons. Tune only within training folds.
+- Report MAE and RMSE in PKR, sample counts, evaluation window and baseline comparison. MAE is average absolute error and RMSE gives more weight to large errors. Show Ridge as the selected ML forecast only when it improves both metrics over both baselines on comparable out-of-sample forecasts and evidence is adequate. Otherwise show the better supported baseline or an insufficient-data state. Disclose small samples and the selection process.
+- Start experiments at 12 comparable monthly bills and at least 3 evaluable chronological forecasts after lag construction. These are provisional feasibility gates, never scientifically guaranteed minimums for reliability. Check fold sizes and stability and revise with evidence. With less data show history and an explicitly labeled baseline estimate if available, or an insufficient-data state. Three test forecasts alone cannot establish reliability.
+
+### Anomalies and optional weather
+- Train Isolation Forest on comparable past bill amounts and, where sufficient, changes from a past-only rolling reference. Score a new bill against prior history. Fix the seed, record settings and explain flags with the amount and reference values. Small monthly histories may be too sparse for useful training. Use a clearly labeled descriptive increase check or suppress flags then.
+- Test on chronological examples and controlled injected increases, reporting false alarms and detection rates only where labels are known. Do not equate flags with fraud or confirmed errors.
+- Weather is an optional electricity consumption experiment. Cache bounded requests by coarse location and date, record model and units, and attribute Open-Meteo. Avoid transmitting addresses or bill records. For future forecasts use only weather forecasts available at issuance or past-only climatology. Never use realized future archive weather as if it were known. If historical forecast snapshots are unavailable, label any observed-weather experiment retrospective and exclude it from operational forecast claims.
+- Compare weather and no-weather models on identical time splits. Skip weather when coverage, API access or forecast availability is inadequate. Core bill forecasting must work offline.
 
 ## Phase 1 — foundation
 - [ ] Establish frontend and backend directories, dependency manifests, environment examples, ignore rules and reproducible run commands.
@@ -29,7 +64,7 @@ Deliver a responsive university web application for recording utility bills and 
 
 ## Phase 4 — genuine ML and recommendations
 - [ ] Define per-category or provider series and minimum-history checks. Build lagged features using only information available at prediction time; handle missing months explicitly.
-- [ ] Compare a last-observed or seasonal baseline with a simple regression model such as Ridge. Use chronological holdout or rolling validation and report MAE, RMSE, sample counts and baseline results.
+- [ ] Compare Ridge with last-bill and past-only historical-average baselines. Use chronological holdout or rolling validation and report MAE, RMSE, sample counts and baseline results. Select ML only when both metrics improve over both baselines and evidence is adequate.
 - [ ] Fit on eligible training data only. Return forecast provenance and an insufficient-data state when history is inadequate. Document how models are retrained and versioned.
 - [ ] Implement Isolation Forest on comparable historical observations where sufficient data exists. Assess flags on controlled examples and explain differences from recent typical bills. Use a transparent descriptive fallback for short histories.
 - [ ] Generate clearly labeled rule-based recommendations from measured category changes, recurring costs and due dates. Include the supporting figures and avoid unsupported financial claims.

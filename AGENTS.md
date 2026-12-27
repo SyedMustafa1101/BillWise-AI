@@ -20,6 +20,10 @@ Build a university fifth-semester Software Engineering website at SSUET for mana
 - Use Isolation Forest or a justified alternative for anomalies. Explain flags in terms of observed amounts and comparable history. Do not label an anomaly as fraud or a proven error.
 - Show insufficient-data states when appropriate. Do not fabricate accuracy or claim reliable predictions from small samples. Label synthetic demonstration data clearly.
 - Keep historical aggregations and rule-based recommendations explicitly described as such. Recommendations must cite the underlying spending evidence.
+- Separate public electricity consumption experiments from personal bill-amount models. Never treat kW or kWh as PKR, or use public consumption as labeled bills. Forecast each utility from eligible user history and disclose data limitations.
+- Use only features available at the forecast cutoff. Keep public, synthetic and personal data provenance separate. Follow source licensing and attribution recorded in DECISIONS.md. Weather is optional and must not be required for core forecasts.
+- Distinguish electricity consumption forecasts in kWh from actual utility bill forecasts in PKR. Compare Ridge with both last-bill and past-only historical-average baselines on identical chronological splits. Display ML predictions only when evaluation supports them.
+- Treat 12 comparable monthly bills as an experimental starting gate, never a guarantee of reliability. Record each dataset's source, authorship, license, attribution and actual download date before use. Public availability alone does not establish redistribution rights.
 
 ## Design guidelines
 Use midnight backgrounds, electric blue accents and restrained neon lime highlights. Prioritize readable typography, contrast, keyboard access and responsive layouts. Keep dashboard interactions fast and understandable. Provide loading, empty and error states. Decorative motion must be optional and must not block navigation.

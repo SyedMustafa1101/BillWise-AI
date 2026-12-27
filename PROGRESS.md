@@ -1,37 +1,39 @@
 # BillWise AI — progress
 
 ## Current phase
-Phase 0 — documentation and repository initialization. Application implementation awaits user approval.
+Phase 0 planning is complete. The revised ML strategy is approved with the requested improvements incorporated. Phase 1 is ready for explicit approval and has not started.
 
 ## Completed
-- Inspected the workspace. It contained no project files or local .git directory.
-- Created the project instructions, roadmap, progress record and decision log.
-- Initialized a project-local Git repository and added .gitignore. No remote was configured and nothing was pushed.
-- Verified representative environment, dependency, build, database and personal-data paths are ignored.
+- Inspected the workspace and created the four planning documents and .gitignore.
+- Initialized the project-local repository. The user subsequently reported pushing the documentation to GitHub.
+- Reviewed PRECON, REWD-P, UCI and Open-Meteo source documentation. Recorded licensing evidence, attribution and pending download dates.
+- Separated kWh consumption research from PKR personal bill forecasts. Added both baselines, provisional history gates and evaluation-based ML selection.
+- Preserved the website stack, modular architecture and fintech visual direction.
 
 ## In progress
-- Plan review by the project owner.
+No implementation work is in progress.
 
 ## Pending
-- Approval of the roadmap and proposed local single-user scope.
-- All application phases in PROJECT_PLAN.md, starting with Phase 1.
+- Obtain explicit approval to start Phase 1.
+- Complete Phases 1–6 in PROJECT_PLAN.md after approval.
+- Confirm REWD-P reuse rights and PRECON file-specific terms before acquiring or redistributing data. Record actual download dates on acquisition.
 
 ## Files created or modified
-- AGENTS.md
-- .gitignore
-- PROJECT_PLAN.md
-- PROGRESS.md
-- DECISIONS.md
+- AGENTS.md, PROJECT_PLAN.md, DECISIONS.md and PROGRESS.md updated for final planning review.
+- .gitignore was created during repository initialization and is unchanged in this review.
 
 ## Tests and checks
-- Inspected the directory and checked for existing project instructions.
-- Initial Git status discovered the unrelated parent repository and refused it due to ownership. After local initialization, Git also reported ownership mismatch for the project. A command-scoped safe.directory setting for this project path allowed status and ignore checks. No persistent Git configuration was changed.
-- No application tests apply yet because no application code exists.
-- No application tests apply yet because no application code exists.
+- Reviewed all four documents and inspected Git status before editing.
+- Reviewed publisher documentation and license listings. No datasets downloaded or models trained.
+- Documentation consistency and whitespace checked after edits. No application tests apply yet.
+- No commits, pushes or Git configuration changes were made during this review.
 
 ## Known issues
-- The sandbox ownership mismatch may require the same command-scoped setting for Git operations. The local repository has no commits yet.
-- Currency, hosting and eventual multi-user scope remain subject to review.
+- REWD-P has no explicit license on the publisher page. The page describes 60 homes but lists 59 household files. Verify actual coverage and terms before use.
+- PRECON catalogue lists CC0. Verify file-specific terms with LUMS before redistribution.
+- Monthly histories may be too short for useful evaluation. Twelve bills and three evaluable forecasts are experimental gates only.
+- The sandbox may require command-scoped trust for this project path when reading Git status. No persistent trust setting was changed.
+- Hosting and eventual multi-user scope remain open.
 
 ## Exact next task
-Review and commit the initial documentation and ignore rules when authorized. After explicit application approval, begin Phase 1 by establishing the project-local foundation and dependency manifests. Do not implement application features before approval.
+Wait for explicit approval to start Phase 1. Once approved, establish the project-local frontend and backend foundation, dependency manifests and reproducible run commands. Do not begin application work before approval.

@@ -20,3 +20,32 @@ Begin with stored reminders and in-app due-date indicators. Email, SMS and backg
 
 ## 007 — Demonstration data
 Allow an opt-in reproducible synthetic dataset for demonstrating the pipeline. Mark it clearly and keep its metrics separate from results on real bills. Synthetic results do not establish real-world accuracy.
+
+## 008 — Separate consumption and billing targets
+Use PRECON for Pakistan-focused electricity consumption experiments and UCI as a separate time-series benchmark. Their power and energy readings cannot supply PKR bill labels. Actual bills depend on billing periods, tariffs, slabs, taxes and adjustments. Do not infer amounts without verified inputs. Personal bill models train on the user's comparable bill history, including non-electric utilities. Do not transfer public consumption metrics to bill predictions.
+
+## 009 — Source rights and attribution
+- [LUMS Energy Informatics Group](https://lei.lums.edu.pk/publications_datasets.html) describes PRECON and provides access to the files. [Open Data Pakistan](https://www.opendata.com.pk/dataset/precon-pakistan-residential-electricity-consumption-dataset) lists CCZero. The LUMS dataset listing does not clearly state a license, so verify the specific file terms with LUMS before redistribution. Credit the group and cite Nadeem and Arshad, 2019, [PRECON: Pakistan Residential Electricity Consumption Dataset](https://doi.org/10.1145/3307772.3328317). Do not assume the paper's publication terms license the data.
+- [UCI](https://doi.org/10.24432/C58K54) lists CC BY 4.0 for Individual Household Electric Power Consumption. Credit Georges Hebrail and Alice Berard, link the DOI and [license](https://creativecommons.org/licenses/by/4.0/), and identify changes.
+- [Open-Meteo](https://open-meteo.com/en/license) offers API data under CC BY 4.0. Credit [Open-Meteo](https://open-meteo.com/) near displayed weather data, link the license and disclose transformations. Review relevant upstream attribution notices. [Free API terms](https://open-meteo.com/en/terms) cover non-commercial educational use subject to rate limits. Commercial access and higher volume require reviewing paid plans. The API server's code license is separate from the data license.
+- Record retrieval date, source, version or query, units and transformations for each experiment. Keep raw data out of Git and review redistribution rights before publishing samples.
+
+## 010 — Evaluation and weather boundaries
+Use chronological validation and a last-observed baseline for personal bills and consumption experiments. Evaluate held-out households separately when testing generalization. Ridge is a simple candidate for small tabular series, subject to adequate history. Report MAE and RMSE in the target's units with sample counts. Proposed history gates are provisional and do not guarantee reliability.
+
+Open-Meteo weather is optional. Historical reanalysis describes past conditions and cannot serve as known future weather. Operational experiments require as-issued forecasts or past-only climatology. Compare against a no-weather model on the same dates. Avoid paid services and keep the core workflow functional without network access.
+
+## 011 — Model selection and experimental gates
+Compare Ridge with last-bill and historical-average baselines on the same chronological forecasts. Each baseline uses only observations before the cutoff. Select Ridge for display only when it improves both MAE and RMSE over both baselines and the evidence is adequate. Otherwise label the supported baseline or withhold a forecast. Report sample counts and evaluation dates. The initial gates of 12 comparable monthly bills and three evaluable forecasts are experimental feasibility checks, with no guarantee of reliability. Reassess stability as data grows. Keep tuning inside training folds and use a separate evaluation period where feasible.
+
+## 012 — Source register
+Research reviewed 2026-12-27. No datasets have been downloaded. Record the actual download date, version or query, checksum where available, units and transformations in the experiment record when data is acquired. Preserve attribution with derived reports.
+
+| Source and authorship | License evidence | Attribution and download date |
+| --- | --- | --- |
+| [PRECON](https://web.lums.edu.pk/~eig/precon.html), LUMS Energy Informatics Group, Ahmad Nadeem and Naveed Arshad (2019 paper) | [Open Data Pakistan](https://www.opendata.com.pk/dataset/precon-pakistan-residential-electricity-consumption-dataset) lists CC0. Confirm LUMS file terms before redistribution. | Credit LUMS and cite [Nadeem and Arshad](https://doi.org/10.1145/3307772.3328317). Not downloaded. |
+| [REWD-P](https://lei.lums.edu.pk/datasets/residential-energy-and-weather-data-pakistan.html), LUMS Energy Institute. [Project listing](https://fair-forward.github.io/datasets/projects/ui_54-promoting_energy_conservation_and_market_analysis/) identifies LUMS and a contact, Naveed Arshad. | No explicit license found on the publisher page. FAIR Forward lists none. Confirm reuse and redistribution rights with LUMS before ingestion. | Credit LUMS Energy Institute and record any author or citation notice supplied with files. Not downloaded. |
+| [UCI household power](https://doi.org/10.24432/C58K54), Georges Hebrail and Alice Berard | UCI lists [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). | Cite authors, dataset DOI and license, and disclose transformations. Not downloaded. |
+| [Open-Meteo historical weather](https://open-meteo.com/en/docs/historical-weather-api), Open-Meteo and relevant upstream weather providers | [CC BY 4.0](https://open-meteo.com/en/license) data. [Free API terms](https://open-meteo.com/en/terms) limit access to non-commercial use and rate limits. | Link Open-Meteo beside displayed data, credit relevant upstream sources, link license and disclose changes. No API data downloaded. |
+
+REWD-P includes weather and may reduce the need for Open-Meteo in research. Check time and location coverage first. Both remain optional. Electricity consumption targets are kWh. Actual utility bill targets are PKR and require personal bill labels. Neither public electricity datasets nor weather can supply bill labels.
