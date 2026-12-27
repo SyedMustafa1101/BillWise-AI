@@ -7,7 +7,7 @@ Build a university fifth-semester Software Engineering website at SSUET for mana
 - Frontend: React, TypeScript and Tailwind CSS. Use Recharts for dashboard charts.
 - Backend: Python and FastAPI with SQLite persistence. Use NumPy, Pandas and scikit-learn for analysis and ML.
 - Visual experience: Three.js through React Three Fiber for a restrained landing-page scene, GSAP and ScrollTrigger for purposeful transitions, Lenis for optional smooth scrolling. Load visual extras on demand and respect reduced motion.
-- Keep a modular monolith. The browser calls a versioned REST API. Separate API validation, business services, database access and ML services in the backend. Keep chart and API types explicit in the frontend.
+- Keep a modular monolith. The browser calls the FastAPI REST API. Existing bill, reminder and analytics routes use /api; health uses /api/v1/health. Separate API validation, business services, database access and ML services in the backend. Keep chart and API types explicit in the frontend.
 - Start with a local single-user application. Authentication and multi-user isolation require an explicit scope decision before public deployment. Never expose a shared database as a multi-user service.
 
 ## Coding standards
@@ -27,7 +27,10 @@ Build a university fifth-semester Software Engineering website at SSUET for mana
 - Treat 12 comparable monthly bills as an experimental starting gate, never a guarantee of reliability. Record each dataset's source, authorship, license, attribution and actual download date before use. Public availability alone does not establish redistribution rights.
 
 ## Design guidelines
-Use midnight backgrounds, electric blue accents and restrained neon lime highlights. Prioritize readable typography, contrast, keyboard access and responsive layouts. Keep dashboard interactions fast and understandable. Provide loading, empty and error states. Decorative motion must be optional and must not block navigation.
+Use the editorial fintech identity with Deep Space #101024, Electric Violet #7447FF, Cyber Cyan #00D9FF, Coral #FF5B78, Acid Lime #C7FF4D and Cloud White #F4F1FF. Balance light and dark sections. Use Manrope for interface text and Instrument Serif italic for editorial emphasis.
+Keep the horizontal responsive navigation for Home, Bills, Analytics, Reminders and AI Insights. Place settings in the workspace menu. The home page is a product landing page. Keep bill and reminder workflows usable and accessible on mobile.
+Use restrained, lazy-loaded React Three Fiber and GSAP/ScrollTrigger on the landing page only. Respect reduced motion and provide a static illustration when WebGL is unavailable. Native scrolling is the default. Keep charts responsive and provide text equivalents.
+Use actual records for analytics. Keep PKR and electricity kWh separate, disclose missing periods and label future AI capabilities as planned until evaluated models exist.
 
 ## Session handoff
 1. Read AGENTS.md, PROJECT_PLAN.md, PROGRESS.md and DECISIONS.md at the start of each session.

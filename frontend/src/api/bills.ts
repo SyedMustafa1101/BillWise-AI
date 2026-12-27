@@ -63,7 +63,7 @@ export class ApiError extends Error {
 
 const base = (import.meta.env.VITE_BILL_API_BASE_URL || '/api').replace(/\/$/, '')
 
-async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+export async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const response = await fetch(base + path, {
     ...options,
     headers: { Accept: 'application/json', ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers },

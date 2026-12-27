@@ -84,7 +84,7 @@ export function Reminders() {
         description="Create a reminder for a bill or a date you want to track."
         action={<button className="primary" onClick={() => setEditing('new')}>Add reminder</button>} />
         : <div className="reminder-list">{resource.data.reminders.map(reminder => <article className="reminder-card" key={reminder.id}>
-          <div><div className="detail-title"><h3>{reminder.title}</h3><StatusBadge status={reminder.is_completed ? 'completed' : 'pending'} /></div>
+          <div><div className="detail-title"><h3>{reminder.title}</h3><StatusBadge status={reminder.is_completed ? 'completed' : reminder.reminder_date < today() ? 'overdue' : 'pending'} /></div>
             <p>{reminder.reminder_date}{reminder.bill_id ? ' · Bill #' + reminder.bill_id : ''}</p>
             {reminder.description && <p>{reminder.description}</p>}</div>
           <div className="row-actions"><button disabled={busyId === reminder.id} onClick={() => toggle(reminder)}>

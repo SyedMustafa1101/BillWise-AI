@@ -4,17 +4,18 @@ import { ConfirmDialog, EmptyState, Field, PageHeading, ResourceState, StatusBad
 import { useResource } from '../hooks/useResource'
 
 export function BillTable({ bills, onDelete }: { bills: Bill[]; onDelete?: (bill: Bill) => void }) {
-  return <div className="table-wrap"><table>
-    <thead><tr><th>Provider</th><th>Month</th><th>Amount</th><th>Due date</th><th>Status</th><th>Actions</th></tr></thead>
-    <tbody>{bills.map(bill => <tr key={bill.id}>
-      <td data-label="Provider"><strong>{bill.provider_name}</strong><small>{label(bill.utility_type)}</small></td>
-      <td data-label="Month">{bill.billing_month}</td><td data-label="Amount" className="money-cell">{money(bill.amount)}</td>
-      <td data-label="Due date">{bill.due_date}</td><td data-label="Status"><StatusBadge status={bill.status} /></td>
-      <td data-label="Actions"><div className="row-actions"><a href={'#/bills/' + bill.id}>View</a>
+  return <div className="bill-ledger" aria-label="Recorded bills">
+    {bills.map(bill => <article className="ledger-row" key={bill.id}>
+      <div className="ledger-identity"><span className={'utility-tag utility-' + bill.utility_type} aria-hidden="true">{label(bill.utility_type).slice(0, 1)}</span>
+        <div><a href={'#/bills/' + bill.id}>{bill.provider_name}</a><small>{label(bill.utility_type)} · {bill.billing_month}</small></div></div>
+      <div className="ledger-amount"><small>Amount</small><strong>{money(bill.amount)}</strong></div>
+      <div className="ledger-due"><small>Due date</small>{bill.due_date}</div>
+      <StatusBadge status={bill.status} />
+      <div className="row-actions"><a href={'#/bills/' + bill.id}>View</a>
         {onDelete && <><a href={'#/bills/' + bill.id + '/edit'}>Edit</a>
-          <button onClick={() => onDelete(bill)}>Delete</button></>}</div></td>
-    </tr>)}</tbody>
-  </table></div>
+          <button onClick={() => onDelete(bill)}>Delete</button></>}</div>
+    </article>)}
+  </div>
 }
 
 export function AllBills() {

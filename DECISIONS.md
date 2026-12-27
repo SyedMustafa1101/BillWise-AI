@@ -64,3 +64,20 @@ Use SQLAlchemy sessions with SQLite foreign keys enabled and Alembic migrations 
 Store PKR in integer paisa. Return decimal strings in the API. Store paid or unpaid state and derive overdue from the server's local date. Summary buckets are mutually exclusive. Preserve optional readings as null when missing. Allow multiple bills in the same month for distinct records.
 
 Reminder foreign keys use ON DELETE SET NULL so deleting a bill preserves reminders. Tests use temporary databases. The API uses the requested /api/bills and /api/reminders paths while retaining the Phase 1 health path.
+
+
+## 015 — Editorial product identity
+
+Replace the earlier sidebar and blue/lime workspace direction with responsive horizontal navigation and an editorial landing page. Use the approved space, violet, cyan, coral, lime and cloud palette. Manrope supplies interface typography and Instrument Serif italic supplies display emphasis. Keep functional workspaces light and use dark sections for product storytelling.
+
+## 016 — Motion and rendering
+
+Load the Three.js/React Three Fiber scene separately from the main interface. Cap pixel density, pause rendering offscreen and use a static SVG when WebGL is unavailable or reduced motion is requested. Scope GSAP and ScrollTrigger to the landing page and clean up their effects on navigation. Native scrolling avoids a second scrolling layer. Lenis remains optional.
+
+## 017 — Historical analytics
+
+Aggregate stored records by billing month and category in SQL. Amounts remain integer paisa in storage and decimal strings in responses. Paid, unpaid and overdue buckets are disjoint and reflect current status on the server date. Electricity consumption includes only electricity records with a recorded units value, interpreted as kWh. Missing readings and months are not zero.
+
+Compare paid spending with the preceding calendar month or year. A year comparison requires all twelve observed months in both years. A zero prior amount has no percentage change. Comparison uses the full adjacent periods even when a display range is selected. Export only monthly aggregates, excluding provider and consumer identifiers.
+
+Use Recharts for responsive charts and provide tabular alternatives. Reports are local, single-user views. No model is trained or served in this phase.

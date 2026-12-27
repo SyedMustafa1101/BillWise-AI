@@ -8,6 +8,7 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from app.api.bills import router as bills_router
+from app.api.analytics import router as analytics_router
 from app.api.health import router as health_router
 from app.api.reminders import router as reminders_router
 from app.core.config import get_settings
@@ -37,6 +38,7 @@ def create_app(engine: Engine | None = None) -> FastAPI:
     )
     application.include_router(health_router, prefix="/api/v1")
     application.include_router(bills_router, prefix="/api")
+    application.include_router(analytics_router, prefix="/api")
     application.include_router(reminders_router, prefix="/api")
 
     @application.exception_handler(IntegrityError)

@@ -78,7 +78,7 @@ export function BillForm({ bill }: { bill?: Bill }) {
       <details className="extra-fields" open={Boolean(fields.billing_period_start || fields.billing_period_end || fields.units_consumed || fields.previous_reading || fields.current_reading) || undefined}>
         <summary>Additional bill details</summary><div className="form-grid">
           {input('billing_period_start', 'Period start', 'date')}{input('billing_period_end', 'Period end', 'date')}
-          {input('units_consumed', 'Units consumed', 'number', false, '0.001')}
+          {input('units_consumed', form.utility_type === 'electricity' ? 'Electricity consumed (kWh)' : 'Units consumed', 'number', false, '0.001')}
           {input('previous_reading', 'Previous reading', 'number', false, '0.001')}
           {input('current_reading', 'Current reading', 'number', false, '0.001')}
         </div></details>

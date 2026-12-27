@@ -56,11 +56,13 @@ REWD-P is a candidate for weather and consumption experiments alongside PRECON. 
 - [x] Add in-app reminder creation, editing, completion and deletion. Keep reminders when a linked bill is deleted.
 - [x] Test validation, persistence, relationships, summaries and derived overdue status using isolated databases. Connect overview to real records.
 
-## Phase 3 — historical analysis and dashboard
-- [ ] Compute monthly and yearly totals, category breakdowns and period comparisons from stored bills. Distinguish missing months from zero spending.
-- [ ] Expose date-filtered aggregation endpoints with consistent currency and period boundaries.
-- [ ] Build summary cards, time-series and category charts, and a comparison table with accessible text equivalents.
-- [ ] Add a report view with selected date range and printable summary. Verify totals against known fixtures.
+## Phase 3 — historical analytics and editorial redesign (complete)
+- [x] Aggregate monthly and yearly billed amounts, current payment status, categories and electricity consumption from stored bills.
+- [x] Add validated month ranges and comparable period reports. Preserve missing months and disjoint payment buckets.
+- [x] Build responsive Recharts visualizations, accessible data tables, recent activity, CSV export and printable summaries.
+- [x] Replace sidebar with responsive horizontal navigation and an eight-section editorial landing page. Redesign bill and reminder workflows and add the AI Insights foundation.
+- [x] Add a lazy 3D landing scene, static fallback and reduced-motion-aware GSAP transitions. Verify desktop and mobile workflows using isolated synthetic data.
+- [x] Run backend tests and frontend production build. Record screenshots and update documentation.
 
 ## Phase 4 — genuine ML and recommendations
 - [ ] Define per-category or provider series and minimum-history checks. Build lagged features using only information available at prediction time; handle missing months explicitly.
@@ -71,10 +73,10 @@ REWD-P is a candidate for weather and consumption experiments alongside PRECON. 
 - [ ] Add endpoints and dashboard panels for forecasts, evaluation, flags and explanations. Test leakage prevention, sparse data, outliers and deterministic behavior.
 - [ ] Provide optional, clearly labeled synthetic demo data with a reproducible generator. Keep demo evaluation separate from real user data.
 
-## Phase 5 — visual experience
-- [ ] Design a responsive fintech-inspired landing page and dashboard using shared color, type and spacing tokens.
-- [ ] Add a lightweight React Three Fiber scene using Three.js for the landing page, with static fallback and lazy loading.
-- [ ] Add restrained GSAP and ScrollTrigger transitions. Evaluate Lenis on the landing page only; preserve native scrolling when reduced motion is enabled.
+## Phase 5 — visual experience (landing foundation delivered in Phase 3)
+- [x] Design a responsive fintech-inspired landing page and workspace using shared color, type and spacing tokens.
+- [x] Add a React Three Fiber scene using Three.js for the landing page, with static fallback and lazy loading.
+- [x] Add restrained GSAP and ScrollTrigger transitions. Retain native scrolling and defer Lenis unless a measured need arises.
 - [ ] Verify keyboard navigation, contrast, touch behavior and mobile performance. Keep dashboard interactions independent of animation.
 
 ## Phase 6 — testing and delivery
